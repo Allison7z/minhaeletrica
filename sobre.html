@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre | MinhaElétrica</title>
+  <meta name="description" content="Conheça o MinhaElétrica: ferramenta gratuita para dimensionar cabos e proteções residenciais no Rio de Janeiro conforme ABNT NBR 5410 e Light (RECON-BT).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        grafite: { 900: '#17140f', 800: '#211d16', 700: '#3a3326' },
+        ambar: { DEFAULT: '#ffb000', soft: '#ffd37a' },
+        tecnico: { DEFAULT: '#38a3f5', soft: '#9fd2fb' }
+      } } }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+
+  <header class="border-b border-grafite-700">
+    <div class="max-w-3xl mx-auto px-4 py-5">
+      <a href="index.html" class="flex items-center gap-3" aria-label="MinhaElétrica, voltar para a calculadora">
+        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffb000"/></svg>
+        <span class="num text-3xl leading-none">Minha<span class="text-ambar">Elétrica</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 space-y-5">
+    <a class="rodape-link text-sm" href="index.html">← Voltar para a calculadora</a>
+
+    <article class="card space-y-4 text-stone-200 text-sm leading-relaxed">
+      <h1 class="num text-3xl text-ambar">Sobre o MinhaElétrica</h1>
+
+      <p>O <b>MinhaElétrica</b> é uma ferramenta gratuita, feita para o dia a dia de obra, que ajuda eletricistas e técnicos em eletrotécnica do Rio de Janeiro a dimensionar cabos e proteções em instalações residenciais novas ou em reforma.</p>
+
+      <h2 class="num text-xl text-tecnico">Para que serve</h2>
+      <p>O objetivo é dar uma resposta rápida e fácil de conferir: qual a seção do cabo, qual o disjuntor, se precisa de IDR (30 mA) e DPS, e quanto de queda de tensão o circuito vai ter. Tudo com linguagem direta, sem esconder o critério usado.</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>Circuito Rápido:</b> dimensiona um circuito por vez e já mostra o resultado enquanto você preenche.</li>
+        <li><b>Quadro Completo (QDC):</b> reúne todos os circuitos da casa, equilibra as fases, estima a demanda, sugere a entrada e as proteções gerais e monta a lista de materiais.</li>
+        <li><b>Diagrama do quadro:</b> desenho em SVG, estilo blueprint, com fases, neutro, terra e anilhas.</li>
+        <li><b>Resumo para WhatsApp:</b> texto pronto para enviar ao cliente ou à loja.</li>
+      </ul>
+
+      <h2 class="num text-xl text-tecnico">Referências técnicas</h2>
+      <p>Os cálculos seguem a <b>ABNT NBR 5410</b> e o padrão de atendimento da <b>Light</b> (RECON-BT), com os sistemas monofásico 127 V, bifásico 220/127 V e trifásico 220/127 V, e as cores usadas no Rio de Janeiro: fase em vermelho (anilhas F1, F2 e F3), neutro em azul-claro e proteção/terra (PE) em verde.</p>
+      <p>É uma ferramenta de apoio. Antes de executar, confira sempre a norma, o projeto e as exigências vigentes da concessionária. Veja os <a class="rodape-link" href="termos.html">Termos de Uso</a>.</p>
+
+      <h2 class="num text-xl text-tecnico">Autoria e contato</h2>
+      <p>Projeto criado e mantido por <b>Allison Jardelino</b>. Sugestões, dúvidas e correções são bem-vindas pelo e-mail público <a class="rodape-link" href="mailto:allison.j.batista@gmail.com">allison.j.batista@gmail.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="max-w-3xl mx-auto px-4 pb-8 text-xs text-stone-400 space-y-2">
+    <nav class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Links do site">
+      <a class="rodape-link" href="index.html">Calculadora</a>
+      <a class="rodape-link" href="sobre.html">Sobre</a>
+      <a class="rodape-link" href="privacidade.html">Privacidade</a>
+      <a class="rodape-link" href="termos.html">Termos de Uso</a>
+    </nav>
+    <p>MinhaElétrica, projeto de Allison Jardelino, 2026.</p>
+  </footer>
+
+</body>
+</html>

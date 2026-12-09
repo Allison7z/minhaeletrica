@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MinhaElétrica | Dimensionamento NBR 5410 e Light</title>
+  <meta name="description" content="Dimensione cabo, disjuntor, IDR e DPS de circuitos residenciais no RJ conforme ABNT NBR 5410 e Light (RECON-BT).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        grafite: { 900: '#17140f', 800: '#211d16', 700: '#3a3326' },
+        ambar: { DEFAULT: '#ffb000', soft: '#ffd37a' },
+        tecnico: { DEFAULT: '#38a3f5', soft: '#9fd2fb' }
+      } } }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+
+  <header class="border-b border-grafite-700">
+    <div class="max-w-3xl mx-auto px-4 py-5">
+      <div class="flex items-center gap-3">
+        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffb000"/></svg>
+        <h1 class="num text-3xl leading-none">Minha<span class="text-ambar">Elétrica</span></h1>
+      </div>
+      <p class="mt-2 text-sm text-stone-300">Cabo e proteção de circuitos residenciais conforme ABNT NBR 5410 e Light (RECON-BT), Rio de Janeiro.</p>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs" aria-label="Cores dos condutores">
+        <span class="anilha"><i class="fio fio-f"></i>Fase F1/F2/F3</span>
+        <span class="anilha"><i class="fio fio-n"></i>Neutro</span>
+        <span class="anilha"><i class="fio fio-pe"></i>Terra (PE)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Seletor de modo -->
+    <div role="tablist" aria-label="Modo de cálculo" class="grid grid-cols-2 gap-2">
+      <button type="button" role="tab" id="tab-rapido" aria-selected="true" aria-controls="modo-rapido" class="opcao">Circuito Rápido</button>
+      <button type="button" role="tab" id="tab-qdc" aria-selected="false" aria-controls="modo-qdc" class="opcao">Quadro Completo (QDC)</button>
+    </div>
+
+    <!-- MODO 1: Circuito Rápido -->
+    <section id="modo-rapido" role="tabpanel" aria-labelledby="tab-rapido" class="space-y-5">
+      <form id="form-rapido" class="card space-y-4" novalidate>
+
+        <div>
+          <span class="rotulo">Tipo de serviço</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="opcao" data-grupo="servico" data-valor="zero" aria-pressed="true">Instalação do zero</button>
+            <button type="button" class="opcao" data-grupo="servico" data-valor="reforma" aria-pressed="false">Reforma</button>
+          </div>
+        </div>
+
+        <div id="alertas-reforma" class="aviso aviso-ambar hidden">
+          <p class="font-semibold mb-1">Antes de reaproveitar a fiação, confira:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Fio terra (PE):</b> existe em todos os pontos? Está ligado à barra de terra do quadro? Meça a continuidade.</li>
+            <li><b>Eletrodutos:</b> os condutores somados não podem ocupar mais de 40% da área interna do eletroduto (3 ou mais cabos). Eletroduto cheio aquece e não deixa passar cabo novo.</li>
+            <li><b>DR e DPS:</b> o quadro antigo costuma não ter IDR (30 mA) nem DPS. Inclua na reforma.</li>
+            <li><b>Cabos antigos:</b> isolação ressecada, emendas fora de caixa ou cabo abaixo de 1,5 mm² devem ser trocados. Teste a isolação com megôhmetro.</li>
+          </ul>
+        </div>
+
+        <div>
+          <label class="rotulo" for="sistema">Sistema e tensão (Light RJ)</label>
+          <select id="sistema" class="campo">
+            <option value="mono">Monofásico 127 V</option>
+            <option value="bi">Bifásico 220/127 V</option>
+            <option value="tri">Trifásico 220/127 V</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="rotulo" for="ligacao">Ligação do circuito</label>
+          <select id="ligacao" class="campo"></select>
+        </div>
+
+        <div>
+          <label class="rotulo" for="tipo">Tipo de circuito</label>
+          <select id="tipo" class="campo">
+            <option value="ilum">Iluminação</option>
+            <option value="tug">TUG (Geral)</option>
+            <option value="tug_coz">TUG (Cozinha / Área de Serviço)</option>
+            <optgroup label="TUE (uso específico)">
+              <option value="tue_chuveiro">TUE: Chuveiro</option>
+              <option value="tue_ar">TUE: Ar-condicionado</option>
+              <option value="tue_forno">TUE: Forno / Micro-ondas</option>
+              <option value="tue_bomba">TUE: Bomba / Outros</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="rotulo" for="modo">Informar</label>
+            <select id="modo" class="campo">
+              <option value="W">Potência (W)</option>
+              <option value="VA">Potência (VA)</option>
+              <option value="A">Corrente (A)</option>
+            </select>
+          </div>
+          <div>
+            <label class="rotulo" for="valor" id="rotulo-valor">Potência (W)</label>
+            <input id="valor" class="campo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 5500">
+          </div>
+          <div>
+            <label class="rotulo" for="fp">Fator de potência</label>
+            <input id="fp" class="campo" type="number" inputmode="decimal" min="0.5" max="1" step="0.01" value="0.92">
+          </div>
+        </div>
+        <p id="dica-fp" class="text-xs text-stone-400 -mt-2">Fator de potência é só usado quando você informa em W. Valor sugerido pelo tipo de circuito, pode editar.</p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="rotulo" for="metodo">Método de instalação</label>
+            <select id="metodo" class="campo">
+              <option value="B1">B1: eletroduto na parede (alvenaria)</option>
+              <option value="A1">A1: eletroduto em parede isolante (drywall)</option>
+              <option value="D">D: eletroduto enterrado</option>
+            </select>
+          </div>
+          <div>
+            <label class="rotulo" for="agrup">Circuitos no mesmo eletroduto</label>
+            <select id="agrup" class="campo">
+              <option value="1">1 (sozinho)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7 a 8</option>
+              <option value="9">9 ou mais</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="rotulo">Distância do QDC até o ponto</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="opcao" data-preset="8" data-alvo="distancia" aria-pressed="false">Curto (8–10 m)</button>
+            <button type="button" class="opcao" data-preset="20" data-alvo="distancia" aria-pressed="false">Médio (15–25 m)</button>
+            <button type="button" class="opcao" data-preset="40" data-alvo="distancia" aria-pressed="false">Longo (30–50 m)</button>
+          </div>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="distancia" class="campo" type="number" inputmode="decimal" min="0" step="any" placeholder="Metros (ou escolha acima)" aria-label="Distância em metros">
+            <span class="text-stone-300">m</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="btn-add-qdc" class="botao-calcular col-span-2">+ Adicionar este circuito ao Quadro (QDC)</button>
+          <button type="button" id="btn-limpar" class="opcao">Limpar campos</button>
+        </div>
+        <p id="msg-rapido" class="text-xs text-ambar min-h-[1rem]" aria-live="polite"></p>
+      </form>
+
+      <div id="resultado" aria-live="polite">
+        <div class="card text-sm text-stone-400">Informe a potência ou a corrente e o resultado aparece aqui na hora, com cabo, disjuntor, IDR, DPS e queda de tensão.</div>
+      </div>
+    </section>
+
+    <!-- MODO 2: Quadro Completo (reservado para a Etapa 2) -->
+    <section id="modo-qdc" role="tabpanel" aria-labelledby="tab-qdc" class="hidden">
+      <div class="space-y-5">
+        <div class="card space-y-3">
+          <h2 class="num text-2xl text-tecnico">Quadro Completo (QDC)</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="rotulo" for="q-sistema">Sistema do quadro</label>
+              <select id="q-sistema" class="campo">
+                <option value="mono">Monofásico 127 V</option>
+                <option value="bi">Bifásico 220/127 V</option>
+                <option value="tri">Trifásico 220/127 V</option>
+              </select>
+            </div>
+            <div>
+              <label class="rotulo" for="q-agrup">Circuitos por eletroduto</label>
+              <select id="q-agrup" class="campo">
+                <option value="1">1 (sozinho)</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-xs text-stone-400">O agrupamento vale para todos os circuitos do quadro. Os circuitos são equilibrados entre as fases automaticamente.</p>
+        </div>
+
+        <form id="form-qdc" class="card space-y-3" novalidate>
+          <h3 class="num text-xl" id="q-titulo">Adicionar circuito</h3>
+          <div>
+            <label class="rotulo" for="q-nome">Nome / ambiente</label>
+            <input id="q-nome" class="campo" type="text" placeholder="Ex.: C1 - Iluminação Sala/Quartos">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="rotulo" for="q-tipo">Tipo de carga</label>
+              <select id="q-tipo" class="campo"></select>
+            </div>
+            <div>
+              <label class="rotulo" for="q-lig">Ligação</label>
+              <select id="q-lig" class="campo"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="rotulo" for="q-modo">Informar</label>
+              <select id="q-modo" class="campo">
+                <option value="W">Potência (W)</option>
+                <option value="VA">Potência (VA)</option>
+                <option value="A">Corrente (A)</option>
+              </select>
+            </div>
+            <div>
+              <label class="rotulo" for="q-valor">Valor</label>
+              <input id="q-valor" class="campo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 5500">
+            </div>
+          </div>
+          <div>
+            <label class="rotulo" for="q-metodo">Método de instalação</label>
+            <select id="q-metodo" class="campo">
+              <option value="B1">B1: eletroduto na parede (alvenaria)</option>
+              <option value="A1">A1: eletroduto em parede isolante (drywall)</option>
+              <option value="D">D: eletroduto enterrado</option>
+            </select>
+          </div>
+          <div>
+            <span class="rotulo">Distância do QDC até o ponto</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" class="opcao" data-preset="8" data-alvo="q-dist" aria-pressed="false">Curto (8–10 m)</button>
+              <button type="button" class="opcao" data-preset="20" data-alvo="q-dist" aria-pressed="false">Médio (15–25 m)</button>
+              <button type="button" class="opcao" data-preset="40" data-alvo="q-dist" aria-pressed="false">Longo (30–50 m)</button>
+            </div>
+            <div class="mt-2 flex items-center gap-2">
+              <input id="q-dist" class="campo" type="number" inputmode="decimal" min="0" step="any" placeholder="Metros (ou escolha acima)" aria-label="Distância em metros">
+              <span class="text-stone-300">m</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="submit" id="btn-q-salvar" class="botao-calcular col-span-2">Adicionar ao quadro</button>
+            <button type="button" id="btn-q-limpar" class="opcao">Limpar campos</button>
+            <button type="button" id="btn-q-cancel" class="opcao hidden">Cancelar edição</button>
+          </div>
+          <p id="q-msg" class="text-xs text-ambar min-h-[1rem]"></p>
+        </form>
+
+        <div class="card space-y-3">
+          <h3 class="num text-xl text-tecnico">Diagrama do quadro</h3>
+          <div id="q-diagrama" class="diagrama-scroll"></div>
+          <p id="q-inspecao" class="aviso aviso-azul" aria-live="polite"></p>
+        </div>
+
+        <div id="q-lista"></div>
+        <div id="q-resumo" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-stone-400 pb-8 space-y-3">
+      <p>Ferramenta de apoio. Os valores seguem tabelas da NBR 5410 (cobre, isolação PVC 70 °C, 30 °C ambiente). Confirme sempre com a norma, o projeto e as exigências da Light antes de executar.</p>
+      <nav class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Links do site">
+        <a class="rodape-link" href="sobre.html">Sobre</a>
+        <a class="rodape-link" href="privacidade.html">Privacidade</a>
+        <a class="rodape-link" href="termos.html">Termos de Uso</a>
+      </nav>
+      <p>MinhaElétrica, projeto de Allison Jardelino, 2026.</p>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
