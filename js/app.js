@@ -234,7 +234,7 @@ function calcular() {
       ${blocoQueda}
       <div class="mt-3 flex flex-wrap gap-2 text-xs">${legenda}</div>
       <div class="mt-4 grid gap-2">
-        <button type="button" id="btn-zap-rapido" class="opcao">Copiar Resumo para WhatsApp</button>
+        <button type="button" id="btn-zap-rapido" class="opcao">Enviar no WhatsApp</button>
         <p id="msg-zap" class="text-xs text-ambar min-h-[1rem]"></p>
       </div>
     </div>
@@ -497,7 +497,7 @@ function resumoHtml(m) {
       ${m.mat.semMetros ? `<p class="aviso aviso-ambar mt-2">${m.mat.semMetros} circuito(s) sem metragem: cabos não contabilizados.</p>` : ''}
       <p class="text-xs text-stone-400">Metragem = distância informada + 10% de sobra, por condutor.</p>
     </div>
-    <button type="button" id="btn-zap-qdc" class="botao-calcular">Copiar Resumo para WhatsApp</button>
+    <button type="button" id="btn-zap-qdc" class="botao-calcular">Enviar no WhatsApp</button>
     <p id="msg-qdc" class="text-xs text-ambar min-h-[1rem]"></p>`;
 }
 
@@ -558,18 +558,10 @@ function textoQdc(m) {
   ].join('\n');
 }
 
-/** Copia o texto para a área de transferência e avisa de forma discreta. */
+/** Abre o WhatsApp com a mensagem já preenchida e avisa de forma discreta. */
 function copiar(texto, el) {
-  const ok = () => { el.textContent = 'Resumo copiado. Cole no WhatsApp.'; };
-  const reserva = () => {
-    const t = document.createElement('textarea');
-    t.value = texto;
-    document.body.appendChild(t);
-    t.select();
-    try { document.execCommand('copy'); ok(); } catch (e) { el.textContent = 'Não foi possível copiar.'; }
-    t.remove();
-  };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(ok, reserva); else reserva();
+  window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  el.textContent = 'Abrindo o WhatsApp...';
 }
 
 /* ---- Formulário do QDC ---- */
