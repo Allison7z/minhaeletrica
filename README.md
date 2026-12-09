@@ -14,7 +14,7 @@ Ferramenta web gratuita para **dimensionar cabos e proteções de instalações 
 - **Demanda e entrada Light (RECON-BT):** carga instalada, demanda estimada, categoria de atendimento sugerida, disjuntor geral, IDR, DPS, barramento e módulos DIN com reserva de 20%.
 - **Lista de materiais:** metragem de cabos por bitola e cor (vermelho para fases, azul-claro para neutro, verde para PE) e disjuntores para compra.
 - **Diagrama SVG estilo blueprint:** trilhos DIN, geral, DPS, IDR, pente, barramentos N e PE, fios com anilhas F1, F2, F3, N e PE, e inspeção rápida ao tocar em um disjuntor.
-- **Exportação para WhatsApp:** botão "Copiar Resumo para WhatsApp" no Circuito Rápido e no QDC.
+- **Exportação para WhatsApp:** botão "Enviar no WhatsApp" no Circuito Rápido e no QDC, que abre o WhatsApp com o resumo já preenchido.
 
 ## Padrão técnico (RJ / Light)
 
